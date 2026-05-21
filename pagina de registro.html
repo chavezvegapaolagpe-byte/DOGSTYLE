@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Agendar cita | Dog Style</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#f5f7ff;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(135deg,#292959,#4b6cb7);
+      color:white;
+      text-align:center;
+      padding:70px 20px;
+    }
+
+    header h1{
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    header p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      font-size:1.1rem;
+    }
+
+    .contenedor{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+      padding:60px 0;
+    }
+
+    .formulario{
+      background:white;
+      border-radius:25px;
+      padding:40px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .titulo{
+      text-align:center;
+      color:#292959;
+      margin-bottom:35px;
+      font-size:2rem;
+    }
+
+    .grupo{
+      margin-bottom:25px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:10px;
+      font-weight:600;
+      color:#292959;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      padding:14px;
+      border:2px solid #dbe4ff;
+      border-radius:12px;
+      font-size:1rem;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+      border-color:#4b6cb7;
+      box-shadow:0 0 10px rgba(75,108,183,0.2);
+    }
+
+    textarea{
+      resize:none;
+      height:120px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .servicios{
+      margin-top:20px;
+    }
+
+    .servicio-card{
+      background:#f8faff;
+      border:2px solid #dbe4ff;
+      padding:20px;
+      border-radius:18px;
+      margin-bottom:15px;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .servicio-card:hover{
+      transform:translateY(-5px);
+      border-color:#4b6cb7;
+    }
+
+    .servicio-card input{
+      width:auto;
+      margin-right:10px;
+    }
+
+    .boton{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(135deg,#292959,#4b6cb7);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:20px;
+    }
+
+    .boton:hover{
+      transform:scale(1.02);
+    }
+
+    .mensaje{
+      display:none;
+      margin-top:25px;
+      background:#e8fff0;
+      color:#137333;
+      padding:18px;
+      border-radius:15px;
+      text-align:center;
+      font-weight:600;
+    }
+
+    .extra{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .info{
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .info h3{
+      color:#292959;
+      margin-bottom:15px;
+    }
+
+    footer{
+      background:#292959;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:60px;
+    }
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:2.2rem;
+      }
+
+      .formulario{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Agenda tu cita 🐶</h1>
+
+    <p>
+      Reserva fácilmente el servicio ideal para tu mascota.
+      En Dog Style cuidamos a cada perrito con amor y profesionalismo.
+    </p>
+
+  </header>
+
+  <section class="contenedor">
+
+    <div class="formulario">
+
+      <h2 class="titulo">Formulario de registro</h2>
+
+      <form id="citaForm">
+
+        <div class="grid">
+
+          <div class="grupo">
+            <label>Nombre del dueño</label>
+            <input type="text" placeholder="Ingresa tu nombre" required>
+          </div>
+
+          <div class="grupo">
+            <label>Nombre de la mascota</label>
+            <input type="text" placeholder="Nombre de tu mascota" required>
+          </div>
+
+        </div>
+
+        <div class="grid">
+
+          <div class="grupo">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="Tu número de teléfono" required>
+          </div>
+
+          <div class="grupo">
+            <label>Fecha de la cita</label>
+            <input type="date" required>
+          </div>
+
+        </div>
+
+        <div class="grid">
+
+          <div class="grupo">
+            <label>Hora</label>
+            <input type="time" required>
+          </div>
+
+          <div class="grupo">
+            <label>Tamaño de mascota</label>
+
+            <select required>
+              <option value="">Selecciona una opción</option>
+              <option>Pequeño</option>
+              <option>Mediano</option>
+              <option>Grande</option>
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="grupo servicios">
+
+          <label>Selecciona un servicio</label>
+
+          <label class="servicio-card">
+            <input type="radio" name="servicio">
+            🛁 Baño completo
+          </label>
+
+          <label class="servicio-card">
+            <input type="radio" name="servicio">
+            ✂️ Corte especializado
+          </label>
+
+          <label class="servicio-card">
+            <input type="radio" name="servicio">
+            💆 Tratamiento especial
+          </label>
+
+        </div>
+
+        <div class="grupo">
+          <label>Comentarios adicionales</label>
+
+          <textarea placeholder="Escribe aquí alguna indicación especial..."></textarea>
+        </div>
+
+        <button type="submit" class="boton">
+          Confirmar cita
+        </button>
+
+        <div class="mensaje" id="mensajeExito">
+          ✅ ¡Tu cita fue registrada correctamente!
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="extra">
+
+      <div class="info">
+        <h3>🐾 Atención personalizada</h3>
+        <p>
+          Cada mascota recibe cuidados especiales adaptados a sus necesidades.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>🕒 Horarios</h3>
+        <p>
+          Lunes a sábado de 9:00 AM a 6:00 PM.
+        </p>
+      </div>
+
+      <div class="info">
+        <h3>📞 Contacto</h3>
+        <p>
+          Teléfono: 6471216819<br>
+          Instagram: @DogStyle
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>© 2026 Dog Style | Agenda tu cita</p>
+
+  </footer>
+
+  <script>
+
+    const formulario = document.getElementById('citaForm');
+    const mensaje = document.getElementById('mensajeExito');
+
+    formulario.addEventListener('submit', function(e){
+
+      e.preventDefault();
+
+      mensaje.style.display = 'block';
+
+      formulario.reset();
+
+      setTimeout(() => {
+        mensaje.style.display = 'none';
+      }, 4000);
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
+
